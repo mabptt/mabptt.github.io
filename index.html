@@ -111,7 +111,7 @@ window.NUMBERS = {
   <section id="method">
     <h2>Method</h2>
     <figure>
-      <img src="assets/img/method.png" alt="MA-BPTT overview: the training loop, (a) the forward pass of the imagined team built from copies of one agent's world model, and (b) the backward pass, where gradients flow back in time and across agents." loading="lazy">
+      <img src="assets/img/method.png" alt="MA-BPTT overview in three steps: collect data in the simulator; imagine the team with N copies of one agent's world model (a); and differentiate the imagined return back in time and across agents, so each agent gets its own credit (b)." loading="lazy">
     </figure>
     <p>MA-BPTT learns one differentiable world model of a single agent from simulator data, and runs one copy of it per agent, all in one batched call, to imagine the whole team (a).
     Each agent's policy acts only on its own observation of the imagined team.
@@ -171,7 +171,7 @@ window.NUMBERS = {
 
   <section id="results">
     <h2>Results</h2>
-    <p class="note">Panels from the paper's figures (draft of Dec 13, 2026); click a panel to enlarge it. IPPO and MADDPG results will be added.</p>
+    <p class="note">Panels from the paper's figures (arXiv version, Dec 17, 2026); click a panel to enlarge it. IPPO, MADDPG and the other baselines are in the paper.</p>
 
     <div class="tabs" role="tablist" aria-label="Results by task">
       <button type="button" role="tab" id="tab-formation" aria-controls="res-formation" aria-selected="true">Formation</button>
@@ -180,7 +180,7 @@ window.NUMBERS = {
     </div>
 
     <div class="tabpanel" role="tabpanel" id="res-formation" aria-labelledby="tab-formation">
-      <div class="panels">
+      <div class="panels three">
         <article class="rp">
           <button type="button" class="zoom" data-full="assets/img/res_t1_a.png"><img src="assets/img/res_t1_a.png" alt="Coverage of the text during training: MA-BPTT against MAPPO with the team reward and with a per-agent reward." loading="lazy"></button>
           <h3>Coverage passes 90% after <span data-n="t1_ninety_min"></span>&nbsp;min</h3>
@@ -196,10 +196,12 @@ window.NUMBERS = {
           <h3>New starts and a new text, without retraining</h3>
           <p>Planners trained on GO BEARS with <span data-n="t1_gb_agents"></span> agents spell SWARM|DREAM with <span data-n="t1_agents"></span> at <span data-n="t1_gb_to_sd"></span> coverage.</p>
         </article>
-        <article class="rp">
-          <button type="button" class="zoom" data-full="assets/img/res_t1_d.png"><img src="assets/img/res_t1_d.png" alt="One planner forms SUPER|MIMIC, WORLD|MODEL and MULTI|AGENT in a row." loading="lazy"></button>
-          <h3>One planner, three texts in a row</h3>
-          <p>The seed-1 planner forms three texts, <span data-n="t1_text_s"></span>&nbsp;s each, each drawn a little smaller than the one before.</p>
+      </div>
+      <div class="panels">
+        <article class="rp wide">
+          <button type="button" class="zoom" data-full="assets/img/res_t1_d.png"><img src="assets/img/res_t1_d.png" alt="From two start rows, one policy forms SUPER|MIMIC, WORLD|MODEL and MULTI|AGENT in a row." loading="lazy"></button>
+          <h3>One policy, three texts in a row</h3>
+          <p>From two start rows, one policy forms three texts, <span data-n="t1_text_s"></span>&nbsp;s each, each drawn a little smaller than the one before, with no retraining.</p>
         </article>
       </div>
       <p class="full-fig"><button type="button" class="zoom link" data-full="assets/img/t1_results.png">See the whole figure</button></p>
@@ -218,41 +220,33 @@ window.NUMBERS = {
           <p>Paths in one unseen test world after <span data-n="t2_ours_h"></span>&nbsp;h of training. The door passes <span data-n="t2_flow_ours2"></span> agents per second after <span data-n="t2_ours_h"></span>&nbsp;h and <span data-n="t2_flow_ours4"></span> after <span data-n="t2_ours4_h"></span>&nbsp;h, against <span data-n="t2_flow_mappo8"></span> for MAPPO after <span data-n="t2_mappo_h"></span>&nbsp;h.</p>
         </article>
       </div>
-      <div class="panels three">
+      <div class="panels" style="margin-top: 20px;">
         <article class="rp">
-          <button type="button" class="zoom" data-full="assets/img/res_t2_d.png"><img src="assets/img/res_t2_d.png" alt="Queue rotation in each recorded world, for MA-BPTT and MAPPO at several training times." loading="lazy"></button>
-          <h3>MAPPO's queues barely rotate</h3>
-          <p>Queue rotation in each recorded world (0: none, 1: a rigid vortex; dotted: the lanes rule). After <span data-n="t2_mappo_h"></span>&nbsp;h, MAPPO's agents form lanes too, but their queues barely turn.</p>
+          <button type="button" class="zoom" data-full="assets/img/res_t2_c.png"><img src="assets/img/res_t2_c.png" alt="Two-way traffic against throughput, one marker per recorded world, for MA-BPTT, MAPPO and the hand-written rules." loading="lazy"></button>
+          <h3>Two lanes at once, or turns in blocks</h3>
+          <p>One marker per recorded world. In four of the five MA-BPTT seeds, each group keeps to its own half of the opening, so two single-file lanes cross at once; in the fifth, the groups take turns in blocks, a yield rule learned without assigned turns (the two leftmost MA-BPTT markers).</p>
         </article>
         <article class="rp">
-          <button type="button" class="zoom" data-full="assets/img/res_t2_e.png"><img src="assets/img/res_t2_e.png" alt="Worlds completed within each time limit, with and without the critic." loading="lazy"></button>
-          <h3>With and without the critic</h3>
-          <p>Worlds completed within each time limit by MA-BPTT's planner update, trained only in the frozen pre-loop world model.</p>
-        </article>
-        <article class="rp">
-          <button type="button" class="zoom" data-full="assets/img/res_t2_f.png"><img src="assets/img/res_t2_f.png" alt="Worlds completed within each time limit when the 30 vs 30 planners run 50 vs 50 agents." loading="lazy"></button>
+          <button type="button" class="zoom" data-full="assets/img/res_t2_d.png"><img src="assets/img/res_t2_d.png" alt="Worlds completed within each time limit when the 30 vs 30 policies run 50 vs 50 agents." loading="lazy"></button>
           <h3>Zero-shot to 50 vs. 50</h3>
-          <p>Unchanged, the 30 vs. 30 planners get all <span data-n="t2_zs_agents"></span> agents through within <span data-n="t2_zs_limit"></span>&nbsp;s in <span data-n="t2_zs_ours2"></span> of the larger worlds after <span data-n="t2_ours_h"></span>&nbsp;h of training and <span data-n="t2_zs_ours4"></span> after <span data-n="t2_ours4_h"></span>&nbsp;h, against <span data-n="t2_zs_mappo8"></span> for MAPPO even after <span data-n="t2_mappo_h"></span>&nbsp;h.</p>
+          <p>Unchanged, the 30 vs. 30 policies get all <span data-n="t2_zs_agents"></span> agents through within <span data-n="t2_zs_limit"></span>&nbsp;s in <span data-n="t2_zs_ours4"></span> of the larger worlds after <span data-n="t2_ours4_h"></span>&nbsp;h of training and <span data-n="t2_zs_ours2"></span> after <span data-n="t2_ours_h"></span>&nbsp;h, against <span data-n="t2_zs_mappo8"></span> for MAPPO even after <span data-n="t2_mappo_h"></span>&nbsp;h.</p>
         </article>
       </div>
+      <p class="full-fig"><button type="button" class="zoom link" data-full="assets/img/t2.png">See the whole figure</button></p>
     </div>
 
     <div class="tabpanel" role="tabpanel" id="res-football" aria-labelledby="tab-football" hidden>
+      <p>With <span data-n="t3_defenders"></span> defenders, the offence gains <span data-n="t3_ours"></span> per play against MA-BPTT and <span data-n="t3_mappo"></span> against MAPPO, and every MA-BPTT seed concedes less ground than MAPPO's best (at most <span data-n="t3_ours_max"></span>, against at least <span data-n="t3_mappo_min"></span>); with 7, <span data-n="t3s_ours"></span> against <span data-n="t3s_mappo"></span>. Lower is better; <span data-n="t3_seeds"></span> seeds each.</p>
       <div class="panels">
         <article class="rp wide">
-          <button type="button" class="zoom" data-full="assets/img/res_t3_a.png"><img src="assets/img/res_t3_a.png" alt="Ground gained per play at 13 vs 13 and 7 vs 7, MA-BPTT against MAPPO, with one dot per seed." loading="lazy"></button>
-          <h3>Every MA-BPTT seed concedes less ground than MAPPO's best</h3>
-          <p>With <span data-n="t3_defenders"></span> defenders, the offence gains <span data-n="t3_ours"></span> per play against MA-BPTT and <span data-n="t3_mappo"></span> against MAPPO (every seed at most <span data-n="t3_ours_max"></span>, against at least <span data-n="t3_mappo_min"></span>); with 7, <span data-n="t3s_ours"></span> against <span data-n="t3s_mappo"></span>. Lower is better; <span data-n="t3_seeds"></span> seeds each.</p>
-        </article>
-        <article class="rp wide">
-          <button type="button" class="zoom" data-full="assets/img/res_t3_b.png"><img src="assets/img/res_t3_b.png" alt="Per-position interceptions, tackles and movement after the snap for MA-BPTT and MAPPO." loading="lazy"></button>
+          <button type="button" class="zoom" data-full="assets/img/res_t3_a.png"><img src="assets/img/res_t3_a.png" alt="Per-position interceptions, tackles made, and movement in the first 3 seconds of the play, for MA-BPTT and MAPPO." loading="lazy"></button>
           <h3>Roles emerge without being assigned</h3>
-          <p>Per player of each position (MA-BPTT above, MAPPO below). The corners make most interceptions in both defences; every position of MA-BPTT tackles, and its safeties come up and out after the snap. DL: linemen, LB: linebackers, CB: corners, NB: nickel backs, S: safeties.</p>
+          <p>Per player of each position. The corners make most interceptions in both defences; every position of MA-BPTT tackles, and its safeties move up and out in the first 3&nbsp;s of the play. DL: linemen, LB: linebackers, CB: corners, NB: nickelbacks, S: safeties.</p>
         </article>
         <article class="rp wide">
-          <button type="button" class="zoom" data-full="assets/img/res_t3_c.png"><img src="assets/img/res_t3_c.png" alt="One run play of MA-BPTT's defence with every defender's path since the snap." loading="lazy"></button>
+          <button type="button" class="zoom" data-full="assets/img/res_t3_b.png"><img src="assets/img/res_t3_b.png" alt="One run play of MA-BPTT's defence with every defender's path since the start of the play." loading="lazy"></button>
           <h3>One run play</h3>
-          <p>Three linemen dive first, and an outside linebacker and a nickel back close in from the side. Recorded for the video, not a test play; other offence players blurred.</p>
+          <p>Three linemen dive first, and an outside linebacker and a nickelback close in from the side. Recorded for the video, not a test play; other offence players blurred.</p>
         </article>
       </div>
       <p class="full-fig"><button type="button" class="zoom link" data-full="assets/img/t3_results.png">See the whole figure</button></p>
