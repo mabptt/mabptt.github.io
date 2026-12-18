@@ -84,10 +84,10 @@ window.NUMBERS = {
 <main class="wrap">
 
   <section id="video" class="video-main">
-    <video controls playsinline preload="metadata" poster="assets/img/video_poster.jpg">
-      <source src="assets/video/mabptt_video_1080p.mp4" type="video/mp4">
-    </video>
-    <p class="note">Slow connection? <a href="assets/video/mabptt_video_720p.mp4">Smaller 720p version</a>.</p>
+    <div class="yt">
+      <iframe src="https://www.youtube-nocookie.com/embed/bbOUFqdh7DI?rel=0" title="MA-BPTT video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p class="note"><a href="https://www.youtube.com/watch?v=bbOUFqdh7DI">Watch on YouTube</a></p>
   </section>
 
   <section id="tldr">
@@ -103,7 +103,7 @@ window.NUMBERS = {
     We present MA-BPTT, which learns a differentiable world model of one agent and composes copies of it into a model of the team.
     MA-BPTT then trains the team's policies by backpropagation through time (BPTT) through the model's autoregressive rollouts instead of through simulation.
     Imagination supplies data faster than simulation, and differentiation assigns credit: each agent receives the gradient of the team return with respect to its own action, free of its teammates' exploration noise at any team size.
-    We apply MA-BPTT to three tasks for teams of humanoid agents: in <span class="task">Formation</span>, <span data-n="t1_agents"></span> agents spell text from local views; in <span class="task">Counterflow</span>, two groups of <span data-n="t2_side"></span> agents pass each other in opposite directions through one narrow door, in full-body contact; in <span class="task">Football</span>, <span data-n="t3_defenders"></span> defenders with separate policies divide the work by position without being told any roles.
+    We apply MA-BPTT to three tasks for teams of humanoid agents: in <span class="task">Formation</span>, <span data-n="t1_agents"></span> agents spell text from local views; in <span class="task">Counterflow</span>, two groups of <span data-n="t2_side"></span> agents pass each other in opposite directions through one narrow opening, in full-body contact; in <span class="task">Football</span>, <span data-n="t3_defenders"></span> defenders with separate policies divide the work by position without being told any roles.
     With the same team reward and the same or less training time, MA-BPTT outperforms MAPPO on all three: <span data-n="t1_ours"></span> vs. <span data-n="t1_mappo"></span> of the text covered, <span data-n="t2_ours"></span> vs. <span data-n="t2_mappo"></span> of test worlds with all <span data-n="t2_all"></span> through within <span data-n="t2_limit_s"></span>&nbsp;s, and <span data-n="t3_ours" data-f="plain"></span> vs. <span data-n="t3_mappo"></span> conceded per play.
     In all three tasks, cooperation emerges from the team reward alone, suggesting that differentiable world models offer a new route to emergent cooperation in MARL.</p>
   </section>
@@ -125,7 +125,7 @@ window.NUMBERS = {
         <video autoplay muted loop playsinline preload="auto" poster="assets/img/clip_formation_poster.jpg" aria-label="Formation clip: 2,000 humanoids walk from scattered starts into the text SUPER MIMIC.">
           <source src="assets/video/clip_formation.mp4" type="video/mp4">
         </video>
-        <figcaption>From the release video, sped up: the paper's seed-1 planner forms SUPER | MIMIC. In this recording each agent sees target points within 20&nbsp;m (<span data-n="t1_view_m"></span>&nbsp;m in training).</figcaption>
+        <figcaption>From the release video, sped up: a planner from the paper forms SUPER | MIMIC. In this recording each agent sees target points within 20&nbsp;m (<span data-n="t1_view_m"></span>&nbsp;m in training).</figcaption>
       </figure>
       <div class="task-text">
         <p><span data-n="t1_agents"></span> agents spell text, each from a <span data-n="t1_view_m"></span>&nbsp;m local view, rewarded only as a team for how much of the text they cover.</p>
@@ -139,13 +139,13 @@ window.NUMBERS = {
     <h2>Counterflow</h2>
     <div class="task-grid">
       <figure class="clip">
-        <video autoplay muted loop playsinline preload="auto" poster="assets/img/clip_counterflow_poster.jpg" aria-label="Counterflow clip: two groups pass through one door; MA-BPTT on the left, MAPPO on the right.">
+        <video autoplay muted loop playsinline preload="auto" poster="assets/img/clip_counterflow_poster.jpg" aria-label="Counterflow clip: two groups pass through one opening; MA-BPTT on the left, MAPPO on the right.">
           <source src="assets/video/clip_counterflow.mp4" type="video/mp4">
         </video>
         <figcaption>MA-BPTT (left) and MAPPO (right) after the same <span data-n="t2_ours_h"></span>&nbsp;h of training, at 6× speed. Lines are each agent's recent path.</figcaption>
       </figure>
       <div class="task-text">
-        <p>Two groups of <span data-n="t2_side"></span> agents pass each other through one <span data-n="t2_door_m"></span>&nbsp;m door, in full-body contact. Agents that cannot enter yet circle beside the door in a rotating queue that feeds it, and the groups find lanes through the door, from the team reward alone.</p>
+        <p>Two groups of <span data-n="t2_side"></span> agents pass each other through one <span data-n="t2_door_m"></span>&nbsp;m opening, in full-body contact. Agents that cannot enter yet circle beside the opening in a rotating queue that feeds it, and the groups find lanes through the opening, from the team reward alone.</p>
         <div class="cmp" data-max="100" data-ours="t2_ours" data-mappo="t2_mappo"></div>
         <p class="cmp-label">of <span data-n="t2_worlds"></span> test worlds with all <span data-n="t2_all"></span> agents through within <span data-n="t2_limit_s"></span>&nbsp;s. MA-BPTT after <span data-n="t2_ours_h"></span>&nbsp;h of training, MAPPO after <span data-n="t2_mappo_h"></span>&nbsp;h.</p>
       </div>
@@ -217,7 +217,7 @@ window.NUMBERS = {
         <article class="rp">
           <button type="button" class="zoom" data-full="assets/img/res_t2_b.png"><img src="assets/img/res_t2_b.png" alt="Paths of all agents in one unseen test world after 2 hours of training, MA-BPTT left and MAPPO right." loading="lazy"></button>
           <h3>Rotating queues and lanes</h3>
-          <p>Paths in one unseen test world after <span data-n="t2_ours_h"></span>&nbsp;h of training. The door passes <span data-n="t2_flow_ours2"></span> agents per second after <span data-n="t2_ours_h"></span>&nbsp;h and <span data-n="t2_flow_ours4"></span> after <span data-n="t2_ours4_h"></span>&nbsp;h, against <span data-n="t2_flow_mappo8"></span> for MAPPO after <span data-n="t2_mappo_h"></span>&nbsp;h.</p>
+          <p>Paths in one unseen test world after <span data-n="t2_ours_h"></span>&nbsp;h of training. The opening passes <span data-n="t2_flow_ours2"></span> agents per second after <span data-n="t2_ours_h"></span>&nbsp;h and <span data-n="t2_flow_ours4"></span> after <span data-n="t2_ours4_h"></span>&nbsp;h, against <span data-n="t2_flow_mappo8"></span> for MAPPO after <span data-n="t2_mappo_h"></span>&nbsp;h.</p>
         </article>
       </div>
       <div class="panels" style="margin-top: 20px;">
